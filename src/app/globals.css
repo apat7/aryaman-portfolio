@@ -1,26 +1,90 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-monokai-bg: #272822;
+  --color-monokai-bg-light: #3e3d32;
+  --color-monokai-bg-lighter: #49483e;
+  --color-monokai-text: #f8f8f2;
+  --color-monokai-text-muted: #75715e;
+  --color-monokai-cyan: #66d9ef;
+  --color-monokai-yellow: #e6db74;
+  --color-monokai-pink: #f92672;
+  --color-monokai-green: #a6e22e;
+  --color-monokai-orange: #fd971f;
+  --color-monokai-purple: #ae81ff;
+
+  --font-mono: "JetBrains Mono", "Fira Code", ui-monospace, monospace;
+  --font-sans: "Outfit", ui-sans-serif, system-ui, sans-serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
+  scrollbar-width: thin;
+  scrollbar-color: #49483e #272822;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: #272822;
+  color: #f8f8f2;
+  font-family: "Outfit", ui-sans-serif, system-ui, sans-serif;
+  font-weight: 400;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+::selection {
+  background-color: rgba(102, 217, 239, 0.3);
+  color: #f8f8f2;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #272822;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #49483e;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #75715e;
+}
+
+/* Cursor blink animation */
+@keyframes blink {
+
+  0%,
+  50% {
+    opacity: 1;
+  }
+
+  51%,
+  100% {
+    opacity: 0;
+  }
+}
+
+.cursor-blink {
+  animation: blink 1s infinite;
+}
+
+/* Smooth gradient glow */
+@keyframes glow-pulse {
+
+  0%,
+  100% {
+    opacity: 0.4;
+  }
+
+  50% {
+    opacity: 0.7;
+  }
+}
+
+.glow-effect {
+  animation: glow-pulse 4s ease-in-out infinite;
 }
